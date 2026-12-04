@@ -81,17 +81,15 @@ section.pin{position:relative}
 h1,h2,h3,.big,.quote,.kick{text-wrap:balance}
 p,.lead,li{text-wrap:pretty}
 .anchor{position:absolute;left:0;top:0;width:1px;height:1px}
-.load{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--bg);transition:opacity .9s ease,visibility .9s}
+/* încărcarea nu mai acoperă primul ecran: apusul și titlul se văd imediat; progresul stă discret sus, ca o pastilă */
+.load{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border:1px solid rgba(255,241,221,.16);border-radius:999px;background:rgba(5,4,9,.72);transform:translateX(-50%);pointer-events:none;transition:opacity .5s ease,visibility .5s}
 .load.out{opacity:0;visibility:hidden}
-.load .orb{position:relative;width:132px;height:132px;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
-.load.out .orb{transform:scale(7)}
+.load .orb{position:relative;width:28px;height:28px;flex:none}
 .load svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.load .dot{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold)}
-.load h2{margin:0;font-family:var(--f-t);font-weight:400;font-size:44px;line-height:1;letter-spacing:var(--ls-t)}
-.load p{margin:0;font-size:15px;font-variant-numeric:tabular-nums;color:rgba(255,241,221,.88)}
-.load small{font-size:14px;color:rgba(255,241,221,.86)}
+.load .dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--gold)}
+.load h2,.load small{display:none}
+.load p{margin:0;font-size:14px;font-variant-numeric:tabular-nums;color:rgba(255,241,221,.9);white-space:nowrap}
 body.locked{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.load .orb{transition:none}}
 @media (max-width:760px){.pnl{left:16px!important;right:16px!important;width:auto!important;max-width:none!important;margin-left:0!important}.chap,.hide-sm,.cred{display:none!important}.pnl.a1,.pnl.a2{top:44vh!important;bottom:auto!important}.pnl.a3{top:auto!important;bottom:12vh!important}.pnl.a4{top:14vh!important}} /* telefon: creditele sunt în subsol (Surse imagini); textele din apus stau jos, sub Soare */
 @media (max-width:760px){#calatorie .pnl:not(.glass):not(article):not([data-seg])::before{inset:-14vh -48vw}#calatorie .pnl:not(.glass):not(.card){left:24px!important;right:24px!important}} /* textele cu fontul titlurilor: cel puțin 24 px până la margine */
 @media (prefers-reduced-motion:reduce){.btn,.chap a span,.chap a em{transition:none}}

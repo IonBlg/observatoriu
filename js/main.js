@@ -4,7 +4,7 @@
 
 // stilurile complete (style.css) abia după primul cadru afișat: primul ecran folosește CSS-ul critic din <head>
 requestAnimationFrame(() => setTimeout(() => {
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/style.css?v=2026112421'; document.head.appendChild(l);
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/style.css?v=2026120401'; document.head.appendChild(l);
 }, 0));
 
 let appP = null;
